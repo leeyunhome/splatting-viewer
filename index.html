@@ -192,6 +192,9 @@
   .gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
     border-radius: 8px; border: 1px solid var(--line); background: #05060a; }
   @media (max-width: 720px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  .gallery.g6 { grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .gallery img.miss { opacity: 0.38; filter: grayscale(0.6); }
+  @media (max-width: 720px) { .gallery.g6 { grid-template-columns: repeat(3, 1fr); } }
 
   /* ── Feature list ── */
   .flist { list-style: none; display: grid; gap: 2px; margin-top: 24px; }
@@ -435,8 +438,8 @@
     <div class="eyebrow reveal"><span class="idx">03</span><span class="ko">사진에서 3D 모델까지</span><span class="en">From photos to a 3D model</span></div>
     <h2 class="reveal"><span class="ko">제가 찍거나 공개된 데이터로 학습 데이터를 구성했습니다</span><span class="en">Built training data from my own photos or public data</span></h2>
     <p class="lead reveal">
-      <span class="ko">같은 사진→3D 파이프라인을 성격이 다른 7개 대상에 돌려본 기록입니다. 아래에서 하나씩 골라 보세요.</span>
-      <span class="en">The same photo-to-3D pipeline, run on 7 different subjects. Pick one below.</span>
+      <span class="ko">같은 사진→3D 파이프라인을 성격이 다른 8개 대상에 돌려본 기록입니다. 아래에서 하나씩 골라 보세요.</span>
+      <span class="en">The same photo-to-3D pipeline, run on 8 different subjects. Pick one below.</span>
     </p>
     <div class="case-tabs reveal" role="tablist" aria-label="Case study">
       <button class="case-tab" data-case="mechander" role="tab"><span class="ko">피규어 (Mechander)</span><span class="en">Figure (Mechander)</span></button>
@@ -446,6 +449,7 @@
       <button class="case-tab" data-case="office" role="tab"><span class="ko">오피스</span><span class="en">Office</span></button>
       <button class="case-tab" data-case="plantroom" role="tab"><span class="ko">기계실</span><span class="en">Plant room</span></button>
       <button class="case-tab" data-case="teeth" role="tab"><span class="ko">치아 모델</span><span class="en">Dental model</span></button>
+      <button class="case-tab" data-case="baneul" role="tab"><span class="ko">뜨개실 가게 (실사)</span><span class="en">Yarn shop (real photos)</span></button>
     </div>
 
     <div class="case-panel" data-case="mechander">
@@ -795,6 +799,165 @@
       <span class="en"><a href="viewer/?model=teeth">Open this scene directly in the viewer</a> and rotate it yourself — this is a rendered public 3D model, not a real scan.</span>
     </div>
     </div><!-- /case-panel teeth -->
+
+    <div class="case-panel" data-case="baneul">
+    <h3 class="reveal" id="baneul" style="margin-top:0;"><span class="ko">실제 가게를 직접 찍어서: 바늘이야기 실내 (뜨개실 매대)</span><span class="en">A real shop, shot myself: Baneul yarn-store interior</span></h3>
+    <div class="prose reveal">
+      <p>
+        <span class="ko">렌더로 만든 씬은 카메라 위치를 처음부터 알고 시작하지만, 실제 사진은 그렇지 않습니다. 뜨개실 가게 매대를 아이폰 16e로 24장 직접 찍고, 사진만 가지고 카메라 위치를 찾는 COLMAP 단계부터 3DGS 학습, 웹 배포까지 끝까지 돌렸습니다. 학습 코드는 강의에서 쓴 graphdeco-inria 3DGS 그대로이고, 깊이 정규화에 넣는 단안 깊이만 강의 방식(Depth Anything V2)과 Depth Anything 3로 바꿔 비교했습니다.</span>
+        <span class="en">A rendered scene starts with known camera poses; real photos don't. I shot 24 photos of a yarn shop's display shelf with an iPhone 16e and ran the whole path myself — recovering camera poses from the photos alone with COLMAP, training 3DGS, and deploying to the web. Training uses the same graphdeco-inria 3DGS code as the course; the only change compared was the monocular depth used for depth regularization: the course's Depth Anything V2 versus Depth Anything 3.</span>
+      </p>
+      <p>
+        <span class="ko">노트북 GPU(8GB)에서 기본 해상도는 메모리가 모자라 6,060번째 반복에서 멈췄습니다. 강의에서 배운 첫 해결책대로 학습 해상도를 절반(가로 800)으로 낮춰 세 학습을 같은 조건으로 돌렸습니다.</span>
+        <span class="en">On the 8 GB laptop GPU, default resolution ran out of memory at iteration 6,060. Following the first fix from the course, I halved the training resolution (800 px wide) and ran all three trainings under the same conditions.</span>
+      </p>
+    </div>
+
+    <h3 class="reveal" style="margin-top:34px;"><span class="ko">직접 찍은 사진 24장 전부</span><span class="en">All 24 photos I shot</span></h3>
+    <div class="gallery g6 reveal">
+      <img src="assets/baneul_input_01.jpg" alt="IMG_5115" loading="lazy">
+      <img src="assets/baneul_input_02.jpg" alt="IMG_5116" loading="lazy">
+      <img src="assets/baneul_input_03.jpg" alt="IMG_5117" loading="lazy">
+      <img src="assets/baneul_input_04.jpg" alt="IMG_5118" loading="lazy">
+      <img src="assets/baneul_input_05.jpg" alt="IMG_5119" loading="lazy">
+      <img src="assets/baneul_input_06.jpg" alt="IMG_5120" loading="lazy">
+      <img src="assets/baneul_input_07.jpg" alt="IMG_5121" loading="lazy">
+      <img src="assets/baneul_input_08.jpg" alt="IMG_5122" loading="lazy">
+      <img src="assets/baneul_input_09.jpg" alt="IMG_5123" loading="lazy">
+      <img src="assets/baneul_input_10.jpg" alt="IMG_5124" loading="lazy">
+      <img src="assets/baneul_input_11.jpg" alt="IMG_5125" loading="lazy">
+      <img src="assets/baneul_input_12.jpg" alt="IMG_5126" loading="lazy">
+      <img src="assets/baneul_input_13.jpg" alt="IMG_5127" loading="lazy">
+      <img src="assets/baneul_input_14.jpg" alt="IMG_5128" loading="lazy">
+      <img src="assets/baneul_input_15.jpg" alt="IMG_5129" loading="lazy">
+      <img src="assets/baneul_input_16.jpg" alt="IMG_5130" loading="lazy">
+      <img src="assets/baneul_input_17.jpg" alt="IMG_5131" loading="lazy">
+      <img class="miss" src="assets/baneul_input_18.jpg" alt="IMG_5132 (not registered)" loading="lazy">
+      <img class="miss" src="assets/baneul_input_19.jpg" alt="IMG_5133 (not registered)" loading="lazy">
+      <img class="miss" src="assets/baneul_input_20.jpg" alt="IMG_5134 (not registered)" loading="lazy">
+      <img class="miss" src="assets/baneul_input_21.jpg" alt="IMG_5135 (not registered)" loading="lazy">
+      <img class="miss" src="assets/baneul_input_22.jpg" alt="IMG_5136 (not registered)" loading="lazy">
+      <img class="miss" src="assets/baneul_input_23.jpg" alt="IMG_5137 (not registered)" loading="lazy">
+      <img class="miss" src="assets/baneul_input_24.jpg" alt="IMG_5138 (not registered)" loading="lazy">
+    </div>
+    <div class="prose reveal" style="margin-top:12px;">
+      <p><span class="ko">흐리게 표시한 마지막 7장(IMG_5132~5138)은 COLMAP이 위치를 찾지 못한 사진입니다. 이유는 아래에 적었습니다.</span><span class="en">The last 7, dimmed (IMG_5132–5138), are the photos COLMAP could not place. Why is explained below.</span></p>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px;"><span class="ko">COLMAP — 사진만으로 카메라 위치 찾기</span><span class="en">COLMAP — recovering camera poses from photos alone</span></h3>
+    <ul class="flist reveal">
+      <li><span class="mk">01</span><span class="ft"><span class="ko">특징점 추출(SIFT): 1,200만 화소 사진에서 장당 약 1만 개. 추출 스레드를 16개로 두면 메모리가 모자라 프로세스가 죽어서 4개로 줄였습니다.</span><span class="en">Feature extraction (SIFT): about 10,000 keypoints per 12 MP photo. With 16 extraction threads the process ran out of memory and died, so I dropped to 4.</span></span></li>
+      <li><span class="mk">02</span><span class="ft"><span class="ko">매칭과 기하 검증: 두 사진 사이 후보 일치 중 에피폴라 기하를 만족하는 쌍만 남깁니다. 이웃한 IMG_5118과 5119 사이에는 4,315쌍이 남았습니다.</span><span class="en">Matching and geometric verification: only candidate matches consistent with epipolar geometry survive. Between neighbouring IMG_5118 and 5119, 4,315 pairs survived.</span></span></li>
+      <li><span class="mk">03</span><span class="ft"><span class="ko">점진적 복원(매퍼): 사진을 한 장씩 붙여 가며 카메라 위치와 3D 점을 함께 풉니다. 24장 중 17장 등록, 3D 점 7,919개, 평균 재투영 오차 1.15 px, 점 하나가 평균 3.27장에서 보임, CPU로 238초.</span><span class="en">Incremental mapping: photos are added one at a time while camera poses and 3D points are solved jointly. 17 of 24 registered, 7,919 3D points, mean reprojection error 1.15 px, mean track length 3.27, 238 s on CPU.</span></span></li>
+      <li><span class="mk">04</span><span class="ft"><span class="ko">왜곡 보정: 렌즈 왜곡(OPENCV 모델)을 펴서 3DGS가 쓰는 핀홀 카메라(2940×3941)로 바꿉니다.</span><span class="en">Undistortion: the lens model (OPENCV) is flattened into the pinhole camera 3DGS expects (2940×3941).</span></span></li>
+    </ul>
+
+    <div class="plate reveal">
+      <img src="assets/baneul_colmap_matches.jpg" alt="SIFT matches between IMG_5118 and IMG_5119" loading="lazy">
+      <div class="cap"><span class="ko">02 · 기하 검증을 통과한 일치 4,315쌍 중 137쌍을 화면 전체에 고르게 골라 표시</span><span class="en">02 · 137 of the 4,315 verified matches, spread across the frame</span></div>
+    </div>
+    <div class="plate reveal">
+      <img src="assets/baneul_colmap_registration.jpg" alt="Registration result for all 24 photos" loading="lazy">
+      <div class="cap"><span class="ko">03 · 24장 정합 결과 — 초록 등록 17장, 주황 완화 기준에서만 붙은 4장(위치 의심), 빨강 미등록 3장</span><span class="en">03 · Registration of all 24 — green: 17 registered, orange: 4 only under relaxed thresholds (poses suspect), red: 3 unregistered</span></div>
+    </div>
+    <div class="plate reveal">
+      <img src="assets/baneul_colmap_sparse.jpg" alt="COLMAP sparse points and the 17 camera positions" loading="lazy">
+      <div class="cap"><span class="ko">03 · 희소 점 7,919개와 카메라 17대(주황). 위에서 본 모습과 비스듬히 본 모습</span><span class="en">03 · 7,919 sparse points and the 17 cameras (orange), from above and at an angle</span></div>
+    </div>
+
+    <div class="prose reveal" style="margin-top:26px;">
+      <p>
+        <span class="ko">7장이 안 붙은 원인은 촬영 동선이었습니다. 5131에서 5132로 넘어갈 때 거리와 각도가 한꺼번에 바뀌었고, 5134에서 5135로는 모서리 사진 없이 반대 면으로 건너뛰었습니다. 묶음 안에서는 일치가 많은데(5132–5133 사이 3,923개) 등록된 17장과 잇는 일치는 16~31개뿐이었고, 털실 뭉치처럼 반복되는 무늬가 매칭을 더 어렵게 했습니다.</span>
+        <span class="en">The 7 failed because of the capture path. From 5131 to 5132, distance and angle changed at once; from 5134 to 5135 I jumped to the opposite face with no corner shot in between. Within each group there were plenty of matches (3,923 between 5132 and 5133), but only 16–31 linked them to the 17 registered photos — and the repeating pattern of yarn balls made matching harder still.</span>
+      </p>
+      <p>
+        <span class="ko">매퍼 기준을 낮추면(인라이어 최소 30→15, 비율 0.25→0.15) 21장까지 붙었지만 쓰지 않았습니다. 새로 붙은 사진은 3D 점이 42~90개뿐이었고, 거의 같은 자리에서 찍은 두 장(5136·5137) 사이 거리가 카메라 간 거리 중앙값의 12.4배로 나와 위치가 틀렸을 가능성이 컸습니다. 등록 수를 늘리는 것보다 틀린 포즈를 학습에 넣지 않는 쪽을 골랐습니다.</span>
+        <span class="en">Relaxing the mapper (min inliers 30→15, ratio 0.25→0.15) got 21 to register, but I didn't use it. The newly added photos had only 42–90 3D points, and two photos taken from almost the same spot (5136, 5137) came out 12.4× the median inter-camera distance apart — very likely wrong poses. I chose to keep wrong poses out of training rather than raise the count.</span>
+      </p>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px;"><span class="ko">깊이 정규화 — 강의 방식(V2)과 Depth Anything 3</span><span class="en">Depth regularization — the course's V2 vs Depth Anything 3</span></h3>
+    <div class="prose reveal">
+      <p>
+        <span class="ko">사진 17장, 한쪽 면에서만 찍은 sparse-view 씬이라 깊이 없이 학습하면 카메라 앞에 떠 있는 가우시안이 생깁니다. 단안 깊이를 정규화로 넣는데, 학습 전에 깊이 자체를 COLMAP 점과 맞춰 보니 Depth Anything 3 쪽이 훨씬 잘 맞았습니다(상대오차 중앙값 V2 5.1%, DA3 1.3%, 17장 중 16장에서 DA3가 더 작음).</span>
+        <span class="en">With 17 photos all from one side, this is a sparse-view scene: training without depth leaves Gaussians floating in front of the cameras. Before training, I checked each monocular depth against the COLMAP points — Depth Anything 3 matched far better (median relative error V2 5.1%, DA3 1.3%; DA3 lower in 16 of 17 photos).</span>
+      </p>
+    </div>
+    <div class="plate reveal">
+      <img src="assets/baneul_depth_v2_da3.jpg" alt="Photo, V2 depth, DA3 depth" loading="lazy">
+      <div class="cap"><span class="ko">사진 | V2 | DA3 — COLMAP 점에 맞춘 역깊이, 밝을수록 가까움</span><span class="en">Photo | V2 | DA3 — inverse depth fitted to COLMAP points; brighter is closer</span></div>
+    </div>
+    <div class="plate reveal">
+      <img src="assets/baneul_points_to_gaussians.jpg" alt="From 7,919 sparse points to 1.49M Gaussians" loading="lazy">
+      <div class="cap"><span class="ko">COLMAP 점 7,919개로 시작해 30,000번 학습하는 동안 가우시안이 약 188배(149만 개)로 늘어남</span><span class="en">Starting from 7,919 COLMAP points, Gaussians grow about 188× (1.49M) over 30,000 iterations</span></div>
+    </div>
+    <div class="plate reveal">
+      <img src="assets/baneul_rendered_depth.jpg" alt="Rendered color and depth for no depth, V2 and DA3" loading="lazy">
+      <div class="cap"><span class="ko">시험 시점 IMG_5123 — 깊이 없음(A0)은 왼쪽에 떠 있는 가우시안이 선반을 가림. V2(A1)·DA3(B)는 사라짐</span><span class="en">Held-out view IMG_5123 — without depth (A0), floating Gaussians block the shelf on the left; with V2 (A1) or DA3 (B) they're gone</span></div>
+    </div>
+
+    <div class="metrics reveal">
+      <div class="m"><div class="mv">16.46</div><div class="mk"><span class="ko">A0 깊이 없음 · PSNR dB</span><span class="en">A0 no depth · PSNR dB</span></div></div>
+      <div class="m"><div class="mv">17.42</div><div class="mk"><span class="ko">A1 강의 방식 V2 · PSNR dB</span><span class="en">A1 course V2 · PSNR dB</span></div></div>
+      <div class="m"><div class="mv">17.79</div><div class="mk"><span class="ko">B Depth Anything 3 · PSNR dB</span><span class="en">B Depth Anything 3 · PSNR dB</span></div></div>
+      <div class="m"><div class="mv">0.6~0.7%</div><div class="mk"><span class="ko">B 렌더 깊이 오차 (A1 1.4~1.7%)</span><span class="en">B rendered-depth error (A1 1.4–1.7%)</span></div></div>
+    </div>
+    <div class="prose reveal" style="margin-top:20px;">
+      <p>
+        <span class="ko">학습에 쓰지 않은 사진 3장(llffhold 8) 기준입니다. 깊이 손실의 주된 효과는 과적합 억제였습니다 — 7,000번에서 30,000번으로 가는 동안 A0는 0.73 dB 떨어졌지만 A1은 0.04, B는 0.08 dB만 움직였습니다. DA3는 기하(렌더 깊이 오차 절반 아래)에서 분명히 앞섰지만, PSNR 차이(+0.37 dB)는 학습 한 번씩의 결과라 근소한 이득으로만 봅니다. 시드를 바꾼 반복 학습으로 확인하는 중입니다.</span>
+        <span class="en">Measured on 3 held-out photos (llffhold 8). The main effect of the depth loss was curbing overfitting — from iteration 7,000 to 30,000, A0 lost 0.73 dB while A1 moved only 0.04 dB and B 0.08 dB. DA3 clearly won on geometry (less than half the rendered-depth error), but the PSNR gap (+0.37 dB) comes from one run each, so I treat it as a narrow gain; repeat runs with different seeds are under way.</span>
+      </p>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px;"><span class="ko">학습에 안 쓴 시점과 새 시점에서 보기</span><span class="en">Checking held-out and novel views</span></h3>
+    <div class="plate reveal">
+      <img src="assets/baneul_heldout.jpg" alt="Held-out views: ground truth, A0, B" loading="lazy">
+      <div class="cap"><span class="ko">학습에 쓰지 않은 사진 3장의 시점 — 원본 / A0 / B. 동선 끝의 IMG_5115·5131은 둘 다 무너짐(학습 사진 사이가 아니라 바깥을 맞히는 셈)</span><span class="en">The 3 held-out views — photo / A0 / B. IMG_5115 and 5131 sit at the ends of the path and break in both (extrapolation, not interpolation)</span></div>
+    </div>
+    <div class="plate reveal">
+      <img src="assets/baneul_input_cams.jpg" alt="B model seen from the 17 registered camera positions" loading="lazy">
+      <div class="cap"><span class="ko">COLMAP이 위치를 찾은 17장의 카메라 자리에서 본 B 모델(강의 SIBR 뷰어)</span><span class="en">The B model seen from the 17 registered camera positions (course SIBR viewer)</span></div>
+    </div>
+    <div class="plate reveal">
+      <video src="assets/baneul_same_path_A0_vs_B.mp4" poster="assets/baneul_same_path_poster.jpg" muted loop playsinline preload="none" controls></video>
+      <div class="cap"><span class="ko">같은 카메라 경로로 A0(깊이 없음)와 B(DA3)를 나란히 — 15초</span><span class="en">A0 (no depth) and B (DA3) along the same camera path — 15 s</span></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px;"><span class="ko">한계와 다음 촬영</span><span class="en">Limits and the next capture</span></h3>
+    <div class="media-2 reveal">
+      <div class="plate">
+        <img src="assets/baneul_reshoot_cams.jpg" alt="Current camera positions, all on one side" loading="lazy">
+        <div class="cap"><span class="ko">등록된 카메라 17대가 모두 매대의 긴 면 한쪽에 몰려 있음</span><span class="en">All 17 registered cameras crowd one long side of the shelf</span></div>
+      </div>
+      <div class="prose" style="align-self:center;">
+        <p>
+          <span class="ko">카메라가 한쪽 면에만 있어서 웹 뷰어는 사진이 덮은 호(弧) 안에서만 돌도록 막아 두었습니다. 그 밖으로 나가면 재구성이 무너집니다. 다음 촬영은 매대를 같은 거리(1 m 안팎)·같은 높이로 한 바퀴 돌며 20~30 cm마다 한 장, 모서리마다 두 면이 함께 보이게 40~60장을 찍을 계획입니다.</span>
+          <span class="en">Because the cameras cover only one side, the web viewer keeps the orbit inside the arc the photos covered; outside it the reconstruction falls apart. The next capture: one full loop around the shelf at a steady ~1 m distance and height, a photo every 20–30 cm, both faces visible at each corner — 40–60 photos.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="pipe-scroll reveal">
+      <div class="pipe">
+        <div class="node"><div class="k">INPUT</div><div class="t"><span class="ko">사진</span><span class="en">Photos</span></div><div class="d"><span class="ko">아이폰 16e 24장</span><span class="en">24 on iPhone 16e</span></div></div>
+        <div class="arr">→</div>
+        <div class="node"><div class="k">COLMAP</div><div class="t">SfM</div><div class="d"><span class="ko">17/24 등록 · 점 7,919개</span><span class="en">17/24 registered · 7,919 points</span></div></div>
+        <div class="arr">→</div>
+        <div class="node"><div class="k">DEPTH</div><div class="t"><span class="ko">단안 깊이</span><span class="en">Mono depth</span></div><div class="d"><span class="ko">V2 대 Depth Anything 3</span><span class="en">V2 vs Depth Anything 3</span></div></div>
+        <div class="arr">→</div>
+        <div class="node"><div class="k">TRAIN</div><div class="t">3DGS</div><div class="d"><span class="ko">30k · held-out PSNR 17.79</span><span class="en">30k · held-out PSNR 17.79</span></div></div>
+        <div class="arr">→</div>
+        <div class="node"><div class="k">OUTPUT</div><div class="t"><span class="ko">SPZ</span><span class="en">SPZ</span></div><div class="d"><span class="ko">164만 개 · 41MB</span><span class="en">1.64M · 41MB</span></div></div>
+        <div class="arr">→</div>
+        <div class="node"><div class="k">VIEW</div><div class="t"><span class="ko">뷰어 프리셋</span><span class="en">Viewer preset</span></div><div class="d"><span class="ko">촬영 호 안에서만 회전</span><span class="en">orbit locked to the captured arc</span></div></div>
+      </div>
+    </div>
+
+    <div class="note reveal">
+      <span class="ko">이 씬은 <a href="viewer/?model=baneul">뷰어에서 바로 열어</a> 돌려볼 수 있습니다. 앞의 렌더 씬(PSNR 23~44 dB)과 달리 실제 가게에서 한쪽 면만 찍은 17장으로 만든 결과라 수치가 낮고, 그 이유와 다음 촬영 계획까지 함께 적었습니다.</span>
+      <span class="en"><a href="viewer/?model=baneul">Open this scene in the viewer</a> and rotate it yourself. Unlike the rendered scenes above (PSNR 23–44 dB), it's built from 17 real photos of one side of a shop, so the numbers are lower — the reasons and the next capture plan are written out here.</span>
+    </div>
+    </div><!-- /case-panel baneul -->
   </div>
 </section>
 
@@ -937,7 +1100,7 @@
     var tabs = document.querySelectorAll('.case-tab');
     var panels = document.querySelectorAll('.case-panel');
     if (!tabs.length || !panels.length) return;
-    var CASE_ALIASES = { dentition: 'teeth', plant_room: 'plantroom', 'plant-room': 'plantroom' };
+    var CASE_ALIASES = { dentition: 'teeth', baneul_indoor: 'baneul', yarn: 'baneul', plant_room: 'plantroom', 'plant-room': 'plantroom' };
 
     function showCase(name) {
       name = CASE_ALIASES[name] || name;
