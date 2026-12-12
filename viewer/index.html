@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="icon" href="data:,">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Interactive Viewer — 3D Gaussian Splatting</title>
@@ -167,6 +168,8 @@
       <br>
       <button id="loadPlantRoom">Plant Room (synthetic) — 92 MB</button>
       <br>
+      <button id="loadBaneul">Baneul Iyagi shop interior (real, 17 photos) — 1.64M splats (41 MB)</button>
+      <br>
       <button id="loadDefault" class="ghost">Default Butterfly (small)</button>
     </div>
     <div id="modelCredit" style="display:none; margin-top: 8px; font-size: 11px; color: #626a86; line-height: 1.5; max-height: 90px; overflow-y: auto;"></div>
@@ -229,6 +232,41 @@
     function resetRotationLimits() {
       controls.minAzimuthAngle = -Infinity;
       controls.maxAzimuthAngle = Infinity;
+      controls.minPolarAngle = 0;
+      controls.maxPolarAngle = Math.PI;
+      controls.enablePan = true;
+      if (camera.fov !== 60) { camera.fov = 60; camera.updateProjectionMatrix(); }
+      arcConstraint = null;
+    }
+
+    // 방위각마다 허용 극각·거리가 다른 촬영 띠(sparse-view 프리셋용). arc = [[방위°, 극각°, 거리], ...] 방위 오름차순.
+    // OrbitControls.update()는 매번 현재 카메라 위치에서 구면좌표를 다시 읽으므로, update 뒤에 위치를 고쳐 두면 된다.
+    let arcConstraint = null;
+    const _off = new THREE.Vector3(), _sph = new THREE.Spherical();
+    function applyArcConstraint() {
+      if (!arcConstraint) return;
+      const { arc, margin, near, far } = arcConstraint;
+      _off.copy(camera.position).sub(controls.target);
+      _sph.setFromVector3(_off);
+      const az = THREE.MathUtils.radToDeg(_sph.theta);
+      let c = arc[0][1], rc = arc[0][2];
+      for (let i = 1; i < arc.length; i++) {
+        if (az <= arc[i][0]) {
+          const t = Math.max(0, (az - arc[i - 1][0]) / (arc[i][0] - arc[i - 1][0]));
+          c = arc[i - 1][1] + t * (arc[i][1] - arc[i - 1][1]);
+          rc = arc[i - 1][2] + t * (arc[i][2] - arc[i - 1][2]);
+          break;
+        }
+        c = arc[i][1]; rc = arc[i][2];
+      }
+      const lo = THREE.MathUtils.degToRad(c - margin), hi = THREE.MathUtils.degToRad(c + margin);
+      const rlo = rc - near, rhi = rc + far;
+      if (_sph.phi < lo || _sph.phi > hi || _sph.radius < rlo || _sph.radius > rhi) {
+        _sph.phi = Math.min(hi, Math.max(lo, _sph.phi));
+        _sph.radius = Math.min(rhi, Math.max(rlo, _sph.radius));
+        camera.position.copy(controls.target).add(_off.setFromSpherical(_sph));
+        camera.lookAt(controls.target);
+      }
     }
 
     // 모델마다 포인트 클라우드 스케일이 달라서 카메라를 고정 거리로 두면 다른 스케일의
@@ -307,6 +345,7 @@
     const CREDIT_TEETH = 'Source model: <a href="https://sketchfab.com/3d-models/permanent-dentition-2f69d7b59c3e4a6a8bcae041bd8e591b" target="_blank" style="color:#9aa1bd;">"Permanent Dentition"</a> by <a href="https://sketchfab.com/DundeeDental" target="_blank" style="color:#9aa1bd;">DundeeDental</a> (University of Dundee, School of Dentistry — modeled from CT data), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="color:#9aa1bd;">CC BY 4.0</a>. Rendered from known camera poses (pyrender), full-sphere coverage, and reconstructed with 3DGS — no COLMAP needed. Held-out PSNR 42.1dB. Not a clinical scan.';
     const CREDIT_OFFICE = 'Source model: <a href="https://sketchfab.com/3d-models/minimalistic-modern-office-5540183da1c7452f810f8de33734879a" target="_blank" style="color:#9aa1bd;">"Minimalistic Modern Office"</a> by <a href="https://sketchfab.com/dylanheyes" target="_blank" style="color:#9aa1bd;">dylanheyes</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="color:#9aa1bd;">CC BY 4.0</a>. Rendered from known camera poses (pyrender), full-sphere coverage, and reconstructed with 3DGS — no COLMAP needed. Glass/floor reflections are hard to reconstruct with 3DGS, so streak artifacts remain visible from some angles. Hosted externally (Hugging Face Hub) due to size.';
     const CREDIT_CLASSROOM = 'Source model: <a href="https://www.blender.org/download/demo-files/" target="_blank" style="color:#9aa1bd;">"Classroom"</a> by Christophe Seux (Blender Foundation demo file), <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" style="color:#9aa1bd;">CC0</a>. Rendered from known camera poses (Blender) and reconstructed with 3DGS. Used in <a href="https://leeyunhome.github.io/building-twin/" target="_blank" style="color:#9aa1bd;">building-twin</a> as the base space for sensor-anchored monitoring.';
+    const CREDIT_BANEUL = 'Self-captured: 24 iPhone 16e photos of a yarn shop interior, 17 registered by COLMAP. Trained with the lecture 3DGS code plus Depth Anything 3 monocular depth as depth regularization (held-out PSNR 17.79 dB vs 17.42 dB with the lecture\'s Depth Anything V2 depth). Sparse-view scene: the orbit is locked to the arc the photos covered — outside it the reconstruction breaks up.';
     const CREDIT_PLANT_ROOM = 'Source model: <a href="https://sketchfab.com/3d-models/mechanical-systems-piping-room-sample-3b7dec0b450f43dfb2c6f8bb5401bbc6" target="_blank" style="color:#9aa1bd;">"Mechanical Systems Piping Room Sample"</a> by <a href="https://sketchfab.com/geppettomaster" target="_blank" style="color:#9aa1bd;">geppettomaster</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="color:#9aa1bd;">CC BY 4.0</a>. This is a sealed room shell with the piping mounted inside, so the camera sphere used here orbits from a small radius <i>inside</i> the room rather than around it. Matte/painted materials, no glass — held-out PSNR 44.1dB, essentially zero floaters.';
 
     document.getElementById('loadDefault').addEventListener('click', () => {
@@ -329,7 +368,7 @@
       loadSplat('../models/gunpla.ply', false);
     });
     document.getElementById('loadAirplane').addEventListener('click', () => {
-      setModelCredit(null);
+      resetRotationLimits(); setModelCredit(null);
       document.querySelector('#info p').textContent =
         'Loading Vintage Airplane Museum (78MB) — this may take 30s+... ' +
         'Captured from a ~74° arc only, so rotation is limited to avoid unreconstructed angles.';
@@ -395,6 +434,41 @@
         'Synthetic render, camera sphere sits inside a sealed room (not orbiting outside it).';
       loadSplat('../models/plant_room.ply', false, 0.5);
     });
+    document.getElementById('loadBaneul').addEventListener('click', () => {
+      resetRotationLimits(); setModelCredit(CREDIT_BANEUL);
+      document.querySelector('#info p').textContent =
+        'Loading Baneul Iyagi shop interior (41MB) — this may take 30s+... ' +
+        'Sparse capture (17 registered photos from one ~50° arc), so the view is locked to that arc.';
+      // 17장 sparse-view: 학습 카메라 17대가 지나간 부채꼴 밖은 재구성이 없다(떠 있는 가우시안·빈 곳).
+      // 값은 cameras.json에서 계산(indoor/web_deploy/cam_limits.py, HonglabSplatting):
+      // 광축이 모이는 점(PLY 좌표 -0.34, 0.65, 9.81)을 회전 중심으로 잡았다. 학습 카메라 14대(시험 3장 IMG_5115·5123·5131 제외,
+      // 5115는 방위 -23°라 넣으면 그 끝이 깨진다)는 방위 -19°~+31°, 극각 74°~94°, 거리 8.5~12.2. 촬영이 "오른쪽으로 갈수록 내려다보는" 대각선 띠라 사각형 범위로 막으면
+      // 모서리(오른쪽 끝 + 수평)가 재구성 밖으로 나간다 → 방위각별 극각 중심(카메라 분포를 따라 그은 선) ±7°로 묶는다.
+      // 거리도 같다: 방위 -11° 아래 사진들은 거리 12 근처에서 찍어, 9.9로 돌면 선반 속으로 들어가 깨진다 → 방위별 거리 -1.5/+0.5.
+      // 첫 시점은 가운데 사진 IMG_5122(방위 0°, 극각 87°, 거리 9.9).
+      // 자동회전은 스플랫 원점 기준이라 끈다. 세로 사진(수평 화각 51°)으로 찍어 가로 화면에서 넓게 보이지 않게 fov를 좁힌다.
+      document.getElementById('autoRotate').checked = false;
+      autoRotate = false;
+      loadSplat('../models/baneul_indoor.spz', true, 9.9);
+      const T = new THREE.Vector3(-0.34, -0.65, -3 - 9.81);  // invertY(rotation.x = π) + position (0,0,-3) 적용한 세계 좌표
+      const r = 9.9, az = 0, pol = THREE.MathUtils.degToRad(87);
+      camera.position.set(T.x + r * Math.sin(pol) * Math.sin(az), T.y + r * Math.cos(pol), T.z + r * Math.sin(pol) * Math.cos(az));
+      controls.target.copy(T);
+      controls.minAzimuthAngle = THREE.MathUtils.degToRad(-16);
+      controls.maxAzimuthAngle = THREE.MathUtils.degToRad(31);
+      controls.minPolarAngle = THREE.MathUtils.degToRad(65);
+      controls.maxPolarAngle = THREE.MathUtils.degToRad(97);
+      controls.minDistance = 7;
+      controls.maxDistance = 13;
+      arcConstraint = {
+        arc: [[-16, 92, 12.0], [-11, 90, 12.0], [0, 87, 9.9], [8, 87, 9.8], [19, 83, 9.2], [28, 80, 9.1], [31, 74, 8.5]],
+        margin: 6, near: 1.5, far: 0.5,
+      };
+      controls.enablePan = false;
+      camera.fov = 45;
+      camera.updateProjectionMatrix();
+      controls.update();
+    });
     document.getElementById('autoRotate').addEventListener('change', (e) => {
       autoRotate = e.target.checked;
     });
@@ -410,6 +484,7 @@
 
     renderer.setAnimationLoop(() => {
       controls.update();
+      applyArcConstraint();
       renderer.render(scene, camera);
       if (currentSplat && autoRotate) currentSplat.rotation.y += 0.004;
     });
@@ -441,6 +516,7 @@
       tomato: 'loadTomato', mechander: 'loadMechander', gunpla: 'loadGunpla',
       airplane: 'loadAirplane', uav: 'loadUAV', f14: 'loadF14',
       office: 'loadOffice', classroom: 'loadClassroom', plantroom: 'loadPlantRoom',
+      baneul: 'loadBaneul',
     };
     const requestedModel = new URLSearchParams(window.location.search).get('model');
     const initialBtnId = MODEL_BUTTONS[requestedModel] || 'loadMechander';
