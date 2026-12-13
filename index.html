@@ -898,14 +898,14 @@
 
     <div class="metrics reveal">
       <div class="m"><div class="mv">16.46</div><div class="mk"><span class="ko">A0 깊이 없음 · PSNR dB</span><span class="en">A0 no depth · PSNR dB</span></div></div>
-      <div class="m"><div class="mv">17.42</div><div class="mk"><span class="ko">A1 강의 방식 V2 · PSNR dB</span><span class="en">A1 course V2 · PSNR dB</span></div></div>
-      <div class="m"><div class="mv">17.79</div><div class="mk"><span class="ko">B Depth Anything 3 · PSNR dB</span><span class="en">B Depth Anything 3 · PSNR dB</span></div></div>
+      <div class="m"><div class="mv">17.43</div><div class="mk"><span class="ko">A1 강의 방식 V2 · PSNR dB (시드 3개 평균)</span><span class="en">A1 course V2 · PSNR dB (mean of 3 seeds)</span></div></div>
+      <div class="m"><div class="mv">17.74</div><div class="mk"><span class="ko">B Depth Anything 3 · PSNR dB (시드 3개 평균)</span><span class="en">B Depth Anything 3 · PSNR dB (mean of 3 seeds)</span></div></div>
       <div class="m"><div class="mv">0.6~0.7%</div><div class="mk"><span class="ko">B 렌더 깊이 오차 (A1 1.4~1.7%)</span><span class="en">B rendered-depth error (A1 1.4–1.7%)</span></div></div>
     </div>
     <div class="prose reveal" style="margin-top:20px;">
       <p>
-        <span class="ko">학습에 쓰지 않은 사진 3장(llffhold 8) 기준입니다. 깊이 손실의 주된 효과는 과적합 억제였습니다 — 7,000번에서 30,000번으로 가는 동안 A0는 0.73 dB 떨어졌지만 A1은 0.04, B는 0.08 dB만 움직였습니다. DA3는 기하(렌더 깊이 오차 절반 아래)에서 분명히 앞섰지만, PSNR 차이(+0.37 dB)는 학습 한 번씩의 결과라 근소한 이득으로만 봅니다. 시드를 바꾼 반복 학습으로 확인하는 중입니다.</span>
-        <span class="en">Measured on 3 held-out photos (llffhold 8). The main effect of the depth loss was curbing overfitting — from iteration 7,000 to 30,000, A0 lost 0.73 dB while A1 moved only 0.04 dB and B 0.08 dB. DA3 clearly won on geometry (less than half the rendered-depth error), but the PSNR gap (+0.37 dB) comes from one run each, so I treat it as a narrow gain; repeat runs with different seeds are under way.</span>
+        <span class="ko">학습에 쓰지 않은 사진 3장(llffhold 8) 기준입니다. 깊이 손실의 주된 효과는 과적합 억제였습니다 — 7,000번에서 30,000번으로 가는 동안 A0는 0.73 dB 떨어졌지만 A1은 0.04, B는 0.08 dB만 움직였습니다. DA3는 기하(렌더 깊이 오차 절반 아래)에서 분명히 앞섰습니다. PSNR은 시드를 바꿔 세 번씩 학습해 보니 세 번 모두 B가 높았지만 차이는 +0.17~+0.38 dB, 평균 +0.31 dB였습니다. 처음 한 번의 결과(+0.37 dB)는 차이를 조금 크게 보였고, "일관되게 근소하게 낫다"까지가 말할 수 있는 범위입니다.</span>
+        <span class="en">Measured on 3 held-out photos (llffhold 8). The main effect of the depth loss was curbing overfitting — from iteration 7,000 to 30,000, A0 lost 0.73 dB while A1 moved only 0.04 dB and B 0.08 dB. DA3 clearly won on geometry (less than half the rendered-depth error). On PSNR, three runs each with different seeds put B ahead every time, but by +0.17 to +0.38 dB — +0.31 dB on average. The first single run (+0.37 dB) slightly overstated the gap; "consistently, narrowly better" is as far as the data goes.</span>
       </p>
     </div>
 
@@ -945,7 +945,7 @@
         <div class="arr">→</div>
         <div class="node"><div class="k">DEPTH</div><div class="t"><span class="ko">단안 깊이</span><span class="en">Mono depth</span></div><div class="d"><span class="ko">V2 대 Depth Anything 3</span><span class="en">V2 vs Depth Anything 3</span></div></div>
         <div class="arr">→</div>
-        <div class="node"><div class="k">TRAIN</div><div class="t">3DGS</div><div class="d"><span class="ko">30k · held-out PSNR 17.79</span><span class="en">30k · held-out PSNR 17.79</span></div></div>
+        <div class="node"><div class="k">TRAIN</div><div class="t">3DGS</div><div class="d"><span class="ko">30k · held-out PSNR 17.74 (평균)</span><span class="en">30k · held-out PSNR 17.74 (mean)</span></div></div>
         <div class="arr">→</div>
         <div class="node"><div class="k">OUTPUT</div><div class="t"><span class="ko">SPZ</span><span class="en">SPZ</span></div><div class="d"><span class="ko">164만 개 · 41MB</span><span class="en">1.64M · 41MB</span></div></div>
         <div class="arr">→</div>
