@@ -438,8 +438,8 @@
     <div class="eyebrow reveal"><span class="idx">03</span><span class="ko">사진에서 3D 모델까지</span><span class="en">From photos to a 3D model</span></div>
     <h2 class="reveal"><span class="ko">제가 찍거나 공개된 데이터로 학습 데이터를 구성했습니다</span><span class="en">Built training data from my own photos or public data</span></h2>
     <p class="lead reveal">
-      <span class="ko">같은 사진→3D 파이프라인을 성격이 다른 8개 대상에 돌려본 기록입니다. 아래에서 하나씩 골라 보세요.</span>
-      <span class="en">The same photo-to-3D pipeline, run on 8 different subjects. Pick one below.</span>
+      <span class="ko">같은 사진→3D 파이프라인을 성격이 다른 9개 대상에 돌려본 기록입니다. 아래에서 하나씩 골라 보세요.</span>
+      <span class="en">The same photo-to-3D pipeline, run on 9 different subjects. Pick one below.</span>
     </p>
     <div class="case-tabs reveal" role="tablist" aria-label="Case study">
       <button class="case-tab" data-case="mechander" role="tab"><span class="ko">피규어 (Mechander)</span><span class="en">Figure (Mechander)</span></button>
@@ -450,6 +450,7 @@
       <button class="case-tab" data-case="plantroom" role="tab"><span class="ko">기계실</span><span class="en">Plant room</span></button>
       <button class="case-tab" data-case="teeth" role="tab"><span class="ko">치아 모델</span><span class="en">Dental model</span></button>
       <button class="case-tab" data-case="baneul" role="tab"><span class="ko">뜨개실 가게 (실사)</span><span class="en">Yarn shop (real photos)</span></button>
+      <button class="case-tab" data-case="knit" role="tab"><span class="ko">손뜨개 가디건 (실사)</span><span class="en">Hand-knit cardigan (real photos)</span></button>
     </div>
 
     <div class="case-panel" data-case="mechander">
@@ -958,6 +959,161 @@
       <span class="en"><a href="viewer/?model=baneul">Open this scene in the viewer</a> and rotate it yourself. Unlike the rendered scenes above (PSNR 23–44 dB), it's built from 17 real photos of one side of a shop, so the numbers are lower — the reasons and the next capture plan are written out here.</span>
     </div>
     </div><!-- /case-panel baneul -->
+
+    <div class="case-panel" data-case="knit">
+    <h3 class="reveal" id="knit" style="margin-top:0;"><span class="ko">직접 찍어서: 손뜨개 가디건 (사진 37장)</span><span class="en">Shot myself: a hand-knit cardigan (37 photos)</span></h3>
+    <div class="prose reveal">
+      <p>
+        <span class="ko">흰 커튼 앞 옷걸이에 건 손뜨개 가디건을 아이폰 16e로 37장 찍고, 사진만으로 카메라 위치를 찾는 COLMAP부터 3DGS 학습, 웹 배포까지 끝까지 돌렸습니다. 학습 코드는 강의에서 쓴 graphdeco-inria 3DGS 그대로이고, 깊이 정규화는 넣지 않았습니다. 아래는 그 과정을 단계별로 남긴 기록입니다.</span>
+        <span class="en">I shot 37 photos of a hand-knit cardigan on a hanger in front of a white curtain with an iPhone 16e, and ran the whole path myself — COLMAP to recover camera poses from the photos alone, 3DGS training, and web deployment. Training uses the same graphdeco-inria 3DGS code as the course, without depth regularization. Below is the step-by-step record.</span>
+      </p>
+    </div>
+
+    <h3 class="reveal" style="margin-top:34px;"><span class="ko">1 · 촬영과 전처리 — 37장 전부</span><span class="en">1 · Capture and preprocessing — all 37 photos</span></h3>
+    <div class="gallery g6 reveal">
+      <img src="assets/knit_input_01.jpg" alt="IMG_5211" loading="lazy">
+      <img src="assets/knit_input_02.jpg" alt="IMG_5212" loading="lazy">
+      <img src="assets/knit_input_03.jpg" alt="IMG_5213" loading="lazy">
+      <img src="assets/knit_input_04.jpg" alt="IMG_5214" loading="lazy">
+      <img src="assets/knit_input_05.jpg" alt="IMG_5215" loading="lazy">
+      <img src="assets/knit_input_06.jpg" alt="IMG_5216" loading="lazy">
+      <img src="assets/knit_input_07.jpg" alt="IMG_5217" loading="lazy">
+      <img src="assets/knit_input_08.jpg" alt="IMG_5218" loading="lazy">
+      <img src="assets/knit_input_09.jpg" alt="IMG_5219" loading="lazy">
+      <img src="assets/knit_input_10.jpg" alt="IMG_5220" loading="lazy">
+      <img src="assets/knit_input_11.jpg" alt="IMG_5221" loading="lazy">
+      <img src="assets/knit_input_12.jpg" alt="IMG_5222" loading="lazy">
+      <img src="assets/knit_input_13.jpg" alt="IMG_5223" loading="lazy">
+      <img src="assets/knit_input_14.jpg" alt="IMG_5224" loading="lazy">
+      <img src="assets/knit_input_15.jpg" alt="IMG_5225" loading="lazy">
+      <img src="assets/knit_input_16.jpg" alt="IMG_5226" loading="lazy">
+      <img src="assets/knit_input_17.jpg" alt="IMG_5227" loading="lazy">
+      <img src="assets/knit_input_18.jpg" alt="IMG_5228" loading="lazy">
+      <img src="assets/knit_input_19.jpg" alt="IMG_5229" loading="lazy">
+      <img src="assets/knit_input_20.jpg" alt="IMG_5230" loading="lazy">
+      <img src="assets/knit_input_21.jpg" alt="IMG_5231" loading="lazy">
+      <img src="assets/knit_input_22.jpg" alt="IMG_5232" loading="lazy">
+      <img src="assets/knit_input_23.jpg" alt="IMG_5233" loading="lazy">
+      <img src="assets/knit_input_24.jpg" alt="IMG_5234" loading="lazy">
+      <img src="assets/knit_input_25.jpg" alt="IMG_5235" loading="lazy">
+      <img src="assets/knit_input_26.jpg" alt="IMG_5236" loading="lazy">
+      <img src="assets/knit_input_27.jpg" alt="IMG_5237" loading="lazy">
+      <img src="assets/knit_input_28.jpg" alt="IMG_5238" loading="lazy">
+      <img src="assets/knit_input_29.jpg" alt="IMG_5239" loading="lazy">
+      <img src="assets/knit_input_30.jpg" alt="IMG_5240" loading="lazy">
+      <img src="assets/knit_input_31.jpg" alt="IMG_5241" loading="lazy">
+      <img src="assets/knit_input_32.jpg" alt="IMG_5242" loading="lazy">
+      <img src="assets/knit_input_33.jpg" alt="IMG_5243" loading="lazy">
+      <img src="assets/knit_input_34.jpg" alt="IMG_5244" loading="lazy">
+      <img src="assets/knit_input_35.jpg" alt="IMG_5245" loading="lazy">
+      <img src="assets/knit_input_36.jpg" alt="IMG_5246" loading="lazy">
+      <img src="assets/knit_input_37.jpg" alt="IMG_5247" loading="lazy">
+    </div>
+    <div class="prose reveal" style="margin-top:12px;">
+      <p>
+        <span class="ko">드라이브에 같은 사진이 두 번씩 올라가 있어 중복을 빼고 서로 다른 37장(IMG_5211~5247)만 썼습니다. 아이폰 16e 촬영 지침대로 긴 변을 1600 px로 줄였고(1200×1600, LANCZOS, EXIF 유지), 영상이었다면 같은 스크립트가 초당 2장으로 프레임을 뽑은 뒤 같은 크기로 줄입니다.</span>
+        <span class="en">The Drive folder held every photo twice, so I dropped the duplicates and used the 37 distinct photos (IMG_5211–5247). Following the iPhone 16e capture guide, I resized the long side to 1600 px (1200×1600, LANCZOS, EXIF kept); for video, the same script would first extract frames at 2 fps, then resize.</span>
+      </p>
+      <p>
+        <span class="ko">카메라는 옷 앞쪽 약 63° 부채꼴(방위 -12°~+51°)에 위·아래 두 줄로 놓였습니다. 뒤쪽과 옆쪽 먼 면은 찍지 않았습니다.</span>
+        <span class="en">The cameras sit in two rows, high and low, along a ~63° arc in front of the garment (azimuth −12° to +51°). The back and the far sides were never photographed.</span>
+      </p>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px;"><span class="ko">2 · COLMAP 특징점 일치</span><span class="en">2 · COLMAP feature matching</span></h3>
+    <div class="plate reveal">
+      <img src="assets/knit_colmap_matches.jpg" alt="SIFT matches between IMG_5223 and IMG_5224" loading="lazy">
+      <div class="cap"><span class="ko">IMG_5223 ↔ 5224 · SIFT 특징점 26,014개 / 17,883개 중 기하 검증을 통과한 일치 3,239쌍(101쌍을 화면 전체에 고르게 골라 표시)</span><span class="en">IMG_5223 ↔ 5224 · of 26,014 / 17,883 SIFT keypoints, 3,239 matches pass geometric verification (101 shown, spread across the frame)</span></div>
+    </div>
+    <div class="prose reveal" style="margin-top:20px;">
+      <p>
+        <span class="ko">사진마다 SIFT 특징점을 뽑고, 두 사진 사이 후보 일치 중 에피폴라 기하를 만족하는 쌍만 남깁니다. 뜨개 무늬와 커튼 주름, 옷걸이가 이웃 사진끼리 수천 쌍씩 이어 줍니다.</span>
+        <span class="en">SIFT keypoints are extracted from every photo, and only candidate matches consistent with epipolar geometry survive. The knit texture, curtain folds and hanger link neighbouring photos by thousands of pairs.</span>
+      </p>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px;"><span class="ko">3 · COLMAP 복원 — 카메라 위치와 희소 점</span><span class="en">3 · COLMAP reconstruction — camera poses and sparse points</span></h3>
+    <div class="plate reveal">
+      <img src="assets/knit_colmap_sparse.jpg" alt="COLMAP sparse points and 37 camera positions" loading="lazy">
+      <div class="cap"><span class="ko">희소 점 39,427개와 카메라 37대(주황). 위에서 본 모습과 비스듬히 본 모습 — 카메라가 앞쪽 부채꼴에 위·아래 두 줄로 놓임</span><span class="en">39,427 sparse points and the 37 cameras (orange), from above and at an angle — two rows of cameras along the front arc</span></div>
+    </div>
+    <ul class="flist reveal">
+      <li><span class="mk">01</span><span class="ft"><span class="ko">점진적 복원(매퍼): 37장 중 37장 모두 등록, 3D 점 39,427개.</span><span class="en">Incremental mapping: all 37 of 37 registered, 39,427 3D points.</span></span></li>
+      <li><span class="mk">02</span><span class="ft"><span class="ko">평균 재투영 오차 0.53 px, 점 하나가 평균 5.46장에서 보임. pycolmap으로 CPU에서 186초.</span><span class="en">Mean reprojection error 0.53 px, mean track length 5.46. 186 s on CPU with pycolmap.</span></span></li>
+      <li><span class="mk">03</span><span class="ft"><span class="ko">왜곡 보정: 3DGS가 쓰는 핀홀 카메라(1186×1584)로 바꿉니다.</span><span class="en">Undistortion into the pinhole camera 3DGS expects (1186×1584).</span></span></li>
+    </ul>
+
+    <h3 class="reveal" style="margin-top:48px;"><span class="ko">4 · COLMAP 점 → 가우시안 → 렌더</span><span class="en">4 · COLMAP points → Gaussians → render</span></h3>
+    <div class="plate reveal">
+      <img src="assets/knit_points_to_gaussians.jpg" alt="From 39,427 sparse points to 818,559 Gaussians" loading="lazy">
+      <div class="cap"><span class="ko">시험 시점 IMG_5227 — COLMAP 점 39,427개 | 가우시안 중심 818,559개(30,000번) | 3DGS 렌더</span><span class="en">Held-out view IMG_5227 — 39,427 COLMAP points | 818,559 Gaussian centers (30,000 iterations) | 3DGS render</span></div>
+    </div>
+    <div class="prose reveal" style="margin-top:20px;">
+      <p>
+        <span class="ko">COLMAP 점 하나하나가 첫 가우시안이 되고, 학습하며 쪼개지고 복제되어 30,000번 끝에는 약 21배(818,559개)로 늘었습니다. 7,000번에는 이미 809,935개로, 개수는 학습 초반에 거의 다 채워졌습니다.</span>
+        <span class="en">Each COLMAP point seeds one Gaussian; splitting and cloning during training grows them about 21× (818,559) by iteration 30,000. By iteration 7,000 there were already 809,935 — the count fills in early.</span>
+      </p>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px;"><span class="ko">5 · 학습 진행 비교 — 왜 7,000번을 골랐나</span><span class="en">5 · Training progress — why the 7,000-iteration checkpoint</span></h3>
+    <div class="plate reveal">
+      <img src="assets/knit_progress_5227.jpg" alt="IMG_5227: photo, 7,000 and 30,000 iterations" loading="lazy">
+      <div class="cap"><span class="ko">학습에 안 쓴 IMG_5227 — 실제 사진 | 7,000번 PSNR 24.49 dB | 30,000번 23.07 dB</span><span class="en">Held-out IMG_5227 — photo | 7,000 iters PSNR 24.49 dB | 30,000 iters 23.07 dB</span></div>
+    </div>
+    <div class="plate reveal">
+      <img src="assets/knit_progress_5235.jpg" alt="IMG_5235: photo, 7,000 and 30,000 iterations" loading="lazy">
+      <div class="cap"><span class="ko">학습에 안 쓴 IMG_5235 — 실제 사진 | 7,000번 PSNR 30.10 dB | 30,000번 28.37 dB</span><span class="en">Held-out IMG_5235 — photo | 7,000 iters PSNR 30.10 dB | 30,000 iters 28.37 dB</span></div>
+    </div>
+    <div class="plate reveal">
+      <img src="assets/knit_heldout_psnr.png" alt="Held-out PSNR for 5 photos, 7,000 vs 30,000 iterations" loading="lazy">
+      <div class="cap"><span class="ko">학습에 안 쓴 사진 5장(llffhold 8)의 PSNR — 5장 중 4장에서 7,000번이 높고, IMG_5219만 30,000번이 0.37 dB 높음</span><span class="en">PSNR on the 5 held-out photos (llffhold 8) — 7,000 iterations wins on 4 of 5; only IMG_5219 is 0.37 dB higher at 30,000</span></div>
+    </div>
+    <div class="metrics reveal">
+      <div class="m"><div class="mv">26.68</div><div class="mk"><span class="ko">7,000번 · 시험 사진 PSNR dB</span><span class="en">7,000 iters · held-out PSNR dB</span></div></div>
+      <div class="m"><div class="mv">25.72</div><div class="mk"><span class="ko">30,000번 · 시험 사진 PSNR dB</span><span class="en">30,000 iters · held-out PSNR dB</span></div></div>
+      <div class="m"><div class="mv">30.00 → 32.08</div><div class="mk"><span class="ko">학습 사진 PSNR dB (7,000 → 30,000번)</span><span class="en">training-photo PSNR dB (7,000 → 30,000)</span></div></div>
+      <div class="m"><div class="mv">43분</div><div class="mk"><span class="ko">30,000번 학습 시간</span><span class="en">30,000-iteration training time</span></div></div>
+    </div>
+    <div class="prose reveal" style="margin-top:20px;">
+      <p>
+        <span class="ko">30,000번까지 가는 동안 학습 사진 PSNR은 30.00에서 32.08 dB로 올랐지만, 학습에 안 쓴 사진 5장의 평균은 26.68에서 25.72 dB로 약 1 dB 떨어졌습니다. 학습 사진에 지나치게 맞춰진 것이라, 웹에는 새 시점에서 더 잘 맞는 7,000번 체크포인트를 올렸습니다. 사진 수를 늘리거나 옆·뒤를 더 찍는 쪽과의 비교는 아직 하지 않았습니다.</span>
+        <span class="en">Going to 30,000 iterations raised training-photo PSNR from 30.00 to 32.08 dB, but the mean on the 5 held-out photos fell about 1 dB, from 26.68 to 25.72 dB. That is overfitting to the training photos, so the web viewer uses the 7,000-iteration checkpoint, which generalizes better to new views. I haven't yet compared against adding photos or shooting the sides and back.</span>
+      </p>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px;"><span class="ko">6 · 웹 뷰어 결과 (7,000번)</span><span class="en">6 · Result in the web viewer (7,000 iterations)</span></h3>
+    <div class="plate reveal">
+      <video src="assets/knit_web_7k.mp4" poster="assets/knit_web_poster.jpg" muted loop playsinline preload="none" controls></video>
+      <div class="cap"><span class="ko">배포된 웹 뷰어를 마우스로 좌우·위아래로 돌린 화면 — 14초</span><span class="en">The deployed web viewer, dragged left–right and up–down — 14 s</span></div>
+    </div>
+    <div class="prose reveal" style="margin-top:20px;">
+      <p>
+        <span class="ko">7,000번 모델을 SPZ로 바꿔 16.2 MB(가우시안 809,934개)로 올렸습니다. 사진이 앞쪽에서만 찍혀 회전은 촬영 범위 안(방위 -10°~49°, 극각 75°~104°)으로 막았습니다.</span>
+        <span class="en">The 7,000-iteration model is converted to SPZ and served at 16.2 MB (809,934 Gaussians). Because the photos cover only the front, the orbit is locked inside the captured range (azimuth −10° to 49°, polar 75° to 104°).</span>
+      </p>
+      <p>
+        <span class="ko">웹 렌더(Spark)는 학습 코드의 렌더보다 옷이 조금 어둡고 흰 얼룩이 보입니다. SH 차수를 0·1·3으로 바꾼 SPZ와 원본 PLY를 그대로 올려도 같아서, 변환이 아니라 렌더러 차이로 보고 있습니다.</span>
+        <span class="en">The web renderer (Spark) shows the garment slightly darker, with white specks, compared with the training code's renderer. SPZ files at SH degree 0, 1 and 3 and the raw PLY all look the same, so I attribute it to the renderer, not the conversion.</span>
+      </p>
+    </div>
+    <div class="reveal" style="margin-top:22px;">
+      <a class="btn primary" href="viewer/?model=knit"><span class="ko">손뜨개 가디건 뷰어에서 열기</span><span class="en">Open the cardigan in the viewer</span> <span class="arrow">→</span></a>
+    </div>
+
+    <div class="pipe-scroll reveal">
+      <div class="pipe">
+        <div class="node"><div class="k">INPUT</div><div class="t"><span class="ko">사진</span><span class="en">Photos</span></div><div class="d"><span class="ko">아이폰 16e 37장 · 1600px</span><span class="en">37 on iPhone 16e · 1600px</span></div></div>
+        <div class="arr">→</div>
+        <div class="node"><div class="k">COLMAP</div><div class="t">SfM</div><div class="d"><span class="ko">37/37 등록 · 점 39,427개</span><span class="en">37/37 registered · 39,427 points</span></div></div>
+        <div class="arr">→</div>
+        <div class="node"><div class="k">TRAIN</div><div class="t">3DGS</div><div class="d"><span class="ko">7k 26.68 대 30k 25.72 dB</span><span class="en">7k 26.68 vs 30k 25.72 dB</span></div></div>
+        <div class="arr">→</div>
+        <div class="node"><div class="k">OUTPUT</div><div class="t"><span class="ko">SPZ</span><span class="en">SPZ</span></div><div class="d"><span class="ko">81만 개 · 16.2MB</span><span class="en">810k · 16.2MB</span></div></div>
+        <div class="arr">→</div>
+        <div class="node"><div class="k">VIEW</div><div class="t"><span class="ko">뷰어 프리셋</span><span class="en">Viewer preset</span></div><div class="d"><span class="ko">앞쪽 촬영 범위 안에서 회전</span><span class="en">orbit inside the front arc</span></div></div>
+      </div>
+    </div>
+    </div><!-- /case-panel knit -->
   </div>
 </section>
 
@@ -1100,7 +1256,7 @@
     var tabs = document.querySelectorAll('.case-tab');
     var panels = document.querySelectorAll('.case-panel');
     if (!tabs.length || !panels.length) return;
-    var CASE_ALIASES = { dentition: 'teeth', baneul_indoor: 'baneul', yarn: 'baneul', plant_room: 'plantroom', 'plant-room': 'plantroom' };
+    var CASE_ALIASES = { dentition: 'teeth', baneul_indoor: 'baneul', yarn: 'baneul', plant_room: 'plantroom', 'plant-room': 'plantroom', cardigan: 'knit' };
 
     function showCase(name) {
       name = CASE_ALIASES[name] || name;
