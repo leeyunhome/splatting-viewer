@@ -170,6 +170,8 @@
       <br>
       <button id="loadBaneul">Baneul Iyagi shop interior (real, 17 photos) — 1.64M splats (41 MB)</button>
       <br>
+      <button id="loadKnit">Hand-knit cardigan (real, 37 photos) — 818k splats (21 MB)</button>
+      <br>
       <button id="loadDefault" class="ghost">Default Butterfly (small)</button>
     </div>
     <div id="modelCredit" style="display:none; margin-top: 8px; font-size: 11px; color: #626a86; line-height: 1.5; max-height: 90px; overflow-y: auto;"></div>
@@ -346,6 +348,7 @@
     const CREDIT_OFFICE = 'Source model: <a href="https://sketchfab.com/3d-models/minimalistic-modern-office-5540183da1c7452f810f8de33734879a" target="_blank" style="color:#9aa1bd;">"Minimalistic Modern Office"</a> by <a href="https://sketchfab.com/dylanheyes" target="_blank" style="color:#9aa1bd;">dylanheyes</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="color:#9aa1bd;">CC BY 4.0</a>. Rendered from known camera poses (pyrender), full-sphere coverage, and reconstructed with 3DGS — no COLMAP needed. Glass/floor reflections are hard to reconstruct with 3DGS, so streak artifacts remain visible from some angles. Hosted externally (Hugging Face Hub) due to size.';
     const CREDIT_CLASSROOM = 'Source model: <a href="https://www.blender.org/download/demo-files/" target="_blank" style="color:#9aa1bd;">"Classroom"</a> by Christophe Seux (Blender Foundation demo file), <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" style="color:#9aa1bd;">CC0</a>. Rendered from known camera poses (Blender) and reconstructed with 3DGS. Used in <a href="https://leeyunhome.github.io/building-twin/" target="_blank" style="color:#9aa1bd;">building-twin</a> as the base space for sensor-anchored monitoring.';
     const CREDIT_BANEUL = 'Self-captured: 24 iPhone 16e photos of a yarn shop interior, 17 registered by COLMAP. Trained with the lecture 3DGS code plus Depth Anything 3 monocular depth as depth regularization (held-out PSNR 17.74 dB vs 17.43 dB with the lecture\'s Depth Anything V2 depth, mean of 3 seeds; ahead in every seed). Sparse-view scene: the orbit is locked to the arc the photos covered — outside it the reconstruction breaks up.';
+    const CREDIT_KNIT = 'Self-captured: 37 iPhone 16e photos of a hand-knit cardigan on a hanger, shot in two rows (high and low) along a ~63° front arc. All 37 registered by COLMAP (39,427 points, 0.53 px reprojection error); trained 30,000 iterations with the lecture 3DGS code (held-out PSNR 25.7 dB on 5 test photos). The back and far sides were never photographed, so the orbit is limited to the arc the photos covered.';
     const CREDIT_PLANT_ROOM = 'Source model: <a href="https://sketchfab.com/3d-models/mechanical-systems-piping-room-sample-3b7dec0b450f43dfb2c6f8bb5401bbc6" target="_blank" style="color:#9aa1bd;">"Mechanical Systems Piping Room Sample"</a> by <a href="https://sketchfab.com/geppettomaster" target="_blank" style="color:#9aa1bd;">geppettomaster</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="color:#9aa1bd;">CC BY 4.0</a>. This is a sealed room shell with the piping mounted inside, so the camera sphere used here orbits from a small radius <i>inside</i> the room rather than around it. Matte/painted materials, no glass — held-out PSNR 44.1dB, essentially zero floaters.';
 
     document.getElementById('loadDefault').addEventListener('click', () => {
@@ -469,6 +472,33 @@
       camera.updateProjectionMatrix();
       controls.update();
     });
+    document.getElementById('loadKnit').addEventListener('click', () => {
+      resetRotationLimits(); setModelCredit(CREDIT_KNIT);
+      document.querySelector('#info p').textContent =
+        'Loading hand-knit cardigan (21MB) — this may take 20s+... ' +
+        'Captured from the front only (~63° arc), so the view is locked to that arc.';
+      // 37장, 앞쪽 부채꼴만 촬영. 값은 cameras.json에서 계산(indoor/web_deploy/cam_limits.py output/subin_knit/run30k, HonglabSplatting):
+      // 광축이 모이는 점(PLY 좌표 -2.94, -0.01, 7.80)을 회전 중심으로. 카메라 37대는 방위 -12°~+51°, 극각 73°~106°(위·아래 두 줄), 거리 8.3~10.0.
+      // 극각 두 줄이 모든 방위에 걸쳐 있어 사각형 범위로 충분하다(arc 제약 불필요). 첫 시점은 방위 가운데(20°), 수평(90°), 거리 13(촬영 거리 9.2에서는 가로 화면에 옷이 꽉 차 소매가 잘려 뒤로 뺐다).
+      // 방위·극각 끝은 촬영 범위보다 2° 안쪽으로 둔다(끝 시점에서 커튼 쪽 늘어진 가우시안이 보여서).
+      document.getElementById('autoRotate').checked = false;
+      autoRotate = false;
+      loadSplat('../models/subin_knit.spz', true, 13);
+      const T = new THREE.Vector3(-2.94, 0.01, -3 - 7.80);  // invertY(rotation.x = π) + position (0,0,-3) 적용한 세계 좌표
+      const r = 13, az = THREE.MathUtils.degToRad(20), pol = THREE.MathUtils.degToRad(90);
+      camera.position.set(T.x + r * Math.sin(pol) * Math.sin(az), T.y + r * Math.cos(pol), T.z + r * Math.sin(pol) * Math.cos(az));
+      controls.target.copy(T);
+      controls.minAzimuthAngle = THREE.MathUtils.degToRad(-10);
+      controls.maxAzimuthAngle = THREE.MathUtils.degToRad(49);
+      controls.minPolarAngle = THREE.MathUtils.degToRad(75);
+      controls.maxPolarAngle = THREE.MathUtils.degToRad(104);
+      controls.minDistance = 5;
+      controls.maxDistance = 18;
+      controls.enablePan = false;
+      camera.fov = 50;
+      camera.updateProjectionMatrix();
+      controls.update();
+    });
     document.getElementById('autoRotate').addEventListener('change', (e) => {
       autoRotate = e.target.checked;
     });
@@ -517,6 +547,7 @@
       airplane: 'loadAirplane', uav: 'loadUAV', f14: 'loadF14',
       office: 'loadOffice', classroom: 'loadClassroom', plantroom: 'loadPlantRoom',
       baneul: 'loadBaneul',
+      knit: 'loadKnit', cardigan: 'loadKnit',
     };
     const requestedModel = new URLSearchParams(window.location.search).get('model');
     const initialBtnId = MODEL_BUTTONS[requestedModel] || 'loadMechander';
