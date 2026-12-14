@@ -1043,7 +1043,28 @@
       <li><span class="mk">03</span><span class="ft"><span class="ko">왜곡 보정: 3DGS가 쓰는 핀홀 카메라(1186×1584)로 바꿉니다.</span><span class="en">Undistortion into the pinhole camera 3DGS expects (1186×1584).</span></span></li>
     </ul>
 
-    <h3 class="reveal" style="margin-top:48px;"><span class="ko">4 · COLMAP 점 → 가우시안 → 렌더</span><span class="en">4 · COLMAP points → Gaussians → render</span></h3>
+    <h3 class="reveal" style="margin-top:48px;"><span class="ko">4 · SVD 삼각측량 직접 구현 — COLMAP 점과 비교</span><span class="en">4 · SVD triangulation from scratch — checked against COLMAP</span></h3>
+    <div class="plate reveal">
+      <img src="assets/knit_svd_vs_colmap.jpg" alt="My SVD triangulation vs COLMAP for 39,427 points" loading="lazy">
+      <div class="cap"><span class="ko">3D 점 39,427개 전부 · ① 재투영 오차 분포 ② 삼각측량 각도와 위치 차이 ③ 쓰는 사진 수별 재투영 오차(트랙 8장 이상인 점 7,300개)</span><span class="en">All 39,427 3D points · ① reprojection error distribution ② triangulation angle vs position difference ③ reprojection error by number of photos used (7,300 points seen in 8+ photos)</span></div>
+    </div>
+    <div class="plate reveal">
+      <img src="assets/knit_svd_one_point.jpg" alt="Triangulating one point (#42030, seen in 21 photos) with SVD" loading="lazy">
+      <div class="cap"><span class="ko">점 #42030(사진 21장에서 보임) · A는 42×4 행렬, 가장 작은 특이값 σ4 = 1.8e-03 → V의 마지막 열이 해. COLMAP 점과의 거리 0.004%</span><span class="en">Point #42030 (seen in 21 photos) · A is 42×4, smallest singular value σ4 = 1.8e-03 → the last column of V is the solution. 0.004% from the COLMAP point</span></div>
+    </div>
+    <div class="prose reveal" style="margin-top:20px;">
+      <p>
+        <span class="ko">강의 Ch5의 SVD 삼각측량을 numpy로 직접 짜서, COLMAP이 구한 카메라 37대로 3D 점 39,427개를 모두 다시 계산했습니다. 점마다 그 점을 본 사진들로 A(2n×4)를 쌓고 SVD의 V 마지막 열을 해로 씁니다(18초).</span>
+        <span class="en">I wrote the SVD triangulation from course Ch5 in plain numpy and recomputed all 39,427 3D points from COLMAP's 37 cameras. For each point, the photos that see it stack into A (2n×4), and the last column of V from the SVD is the solution (18 s).</span>
+      </p>
+    </div>
+    <ul class="flist reveal">
+      <li><span class="mk">01</span><span class="ft"><span class="ko">평균 재투영 오차: 내 구현 0.528 px, COLMAP 0.527 px(같은 식으로 다시 계산).</span><span class="en">Mean reprojection error: mine 0.528 px, COLMAP 0.527 px (recomputed the same way).</span></span></li>
+      <li><span class="mk">02</span><span class="ft"><span class="ko">3D 위치 차이 중앙값 0.004%(점까지 카메라 거리 대비), 90백분위 0.016%.</span><span class="en">Median 3D position difference 0.004% (relative to camera distance), 90th percentile 0.016%.</span></span></li>
+      <li><span class="mk">03</span><span class="ft"><span class="ko">사진 2·3·5·8장만 쓰면 재투영 오차 중앙값 1.08·0.80·0.65·0.60 px(COLMAP 0.58) — 사진이 많을수록 COLMAP에 가까워집니다.</span><span class="en">Using only 2·3·5·8 photos gives median reprojection errors of 1.08·0.80·0.65·0.60 px (COLMAP 0.58) — more photos bring it closer to COLMAP.</span></span></li>
+    </ul>
+
+    <h3 class="reveal" style="margin-top:48px;"><span class="ko">5 · COLMAP 점 → 가우시안 → 렌더</span><span class="en">5 · COLMAP points → Gaussians → render</span></h3>
     <div class="plate reveal">
       <img src="assets/knit_points_to_gaussians.jpg" alt="From 39,427 sparse points to 818,559 Gaussians" loading="lazy">
       <div class="cap"><span class="ko">시험 시점 IMG_5227 — COLMAP 점 39,427개 | 가우시안 중심 818,559개(30,000번) | 3DGS 렌더</span><span class="en">Held-out view IMG_5227 — 39,427 COLMAP points | 818,559 Gaussian centers (30,000 iterations) | 3DGS render</span></div>
@@ -1055,7 +1076,7 @@
       </p>
     </div>
 
-    <h3 class="reveal" style="margin-top:48px;"><span class="ko">5 · 학습 진행 비교 — 왜 7,000번을 골랐나</span><span class="en">5 · Training progress — why the 7,000-iteration checkpoint</span></h3>
+    <h3 class="reveal" style="margin-top:48px;"><span class="ko">6 · 학습 진행 비교 — 왜 7,000번을 골랐나</span><span class="en">6 · Training progress — why the 7,000-iteration checkpoint</span></h3>
     <div class="plate reveal">
       <img src="assets/knit_progress_5227.jpg" alt="IMG_5227: photo, 7,000 and 30,000 iterations" loading="lazy">
       <div class="cap"><span class="ko">학습에 안 쓴 IMG_5227 — 실제 사진 | 7,000번 PSNR 24.49 dB | 30,000번 23.07 dB</span><span class="en">Held-out IMG_5227 — photo | 7,000 iters PSNR 24.49 dB | 30,000 iters 23.07 dB</span></div>
@@ -1081,7 +1102,7 @@
       </p>
     </div>
 
-    <h3 class="reveal" style="margin-top:48px;"><span class="ko">6 · 웹 뷰어 결과 (7,000번)</span><span class="en">6 · Result in the web viewer (7,000 iterations)</span></h3>
+    <h3 class="reveal" style="margin-top:48px;"><span class="ko">7 · 웹 뷰어 결과 (7,000번)</span><span class="en">7 · Result in the web viewer (7,000 iterations)</span></h3>
     <div class="plate reveal">
       <video src="assets/knit_web_7k.mp4" poster="assets/knit_web_poster.jpg" muted loop playsinline preload="none" controls></video>
       <div class="cap"><span class="ko">배포된 웹 뷰어를 마우스로 좌우·위아래로 돌린 화면 — 14초</span><span class="en">The deployed web viewer, dragged left–right and up–down — 14 s</span></div>
